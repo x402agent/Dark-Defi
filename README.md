@@ -682,11 +682,13 @@ The Dark Protocol Anchor program (`dark_protocol_program`) is fully implemented 
 | 🦞 **Clawd** — private Solana AI: sealed converse + shielded trade | ✅ Demo + ready for production model providers |
 | 🦞 SAS client (`sas-lib`) local workspace | ✅ Built from SAS source |
 | 🦞 Rust Anchor program — deposit / withdraw / shielded_transfer | ✅ Built · ID: `E8zL7h9qHjC7sMf2WCYhdqS5iLkYhPJ9yAhTfevo74jm` |
-| 🌑 ZK-SNARK circuits (Groth16 proofs) | 📋 Roadmap |
-| 🌑 Threshold ElGamal (on-chain key custody) | 📋 Roadmap — BPF stack constraint |
-| 🌑 FHE encrypted AMM | 📋 Roadmap |
-| 🌑 Production jubjub curve ops | 📋 Roadmap — current: hash approx |
+| 🌑 ZK-SNARK circuits (Groth16 proofs) | Experimental off-chain note opening proof |
+| 🌑 Threshold ElGamal | 2-of-3 prototype and proposed public key registry. SBF build pending |
+| 🌑 FHE encrypted AMM | Experimental encrypted quotes against public reserves |
+| 🌑 Production jubjub curve ops | Real Jubjub in custody prototype. Legacy addresses unchanged |
 | ⚠️ Security audit | ⚠️ Not audited — alpha only |
+
+See the [private computation experiments](research/privacy/) for tests and limits. The v1 pool does not enforce these proofs or settle encrypted swaps.
 
 ---
 

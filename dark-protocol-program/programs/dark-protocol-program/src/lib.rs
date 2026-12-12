@@ -46,6 +46,20 @@ pub mod dark_protocol_program {
         Ok(())
     }
 
+    /// Publish an immutable 2-of-3 public polynomial. Clients must validate
+    /// the point encodings and pin their expected epoch before encryption.
+    pub fn register_custody(
+        ctx: Context<RegisterCustody>,
+        epoch: u64,
+        key: [u8; 32],
+        slope: [u8; 32],
+    ) -> Result<()> {
+        require!(key != [0; 32] && slope != [0; 32] && key != slope,
+                 DarkError::InvalidCoefficients);
+        ctx.accounts.custody.set_inner(CustodyEpoch { epoch, key, slope });
+        Ok(())
+    }
+
     // ── deposit ─────────────────────────────────────────────────────────────
 
     /// Shield SOL into the private pool and create an on-chain encrypted note.
@@ -203,6 +217,26 @@ pub mod dark_protocol_program {
 }
 
 // ─── account structs ──────────────────────────────────────────────────────────
+
+#[derive(Accounts)]
+#[instruction(epoch: u64)]
+pub struct RegisterCustody<'info> {
+    #[account(seeds = [b"protocol"], bump = protocol_state.bump, has_one = authority)]
+    pub protocol_state: Account<'info, ProtocolState>,
+    #[account(mut)]
+    pub authority: Signer<'info>,
+    #[account(init, payer = authority, space = 8 + 8 + 32 + 32,
+              seeds = [b"custody-v2", &epoch.to_le_bytes()[..]], bump)]
+    pub custody: Box<Account<'info, CustodyEpoch>>,
+    pub system_program: Program<'info, System>,
+}
+
+#[account]
+pub struct CustodyEpoch {
+    pub epoch: u64,
+    pub key: [u8; 32],
+    pub slope: [u8; 32],
+}
 
 #[derive(Accounts)]
 pub struct Initialize<'info> {
@@ -432,4 +466,6 @@ pub enum DarkError {
     AmountMismatch,
     #[msg("Note count overflow")]
     NoteOverflow,
+    #[msg("Invalid custody coefficients")]
+    InvalidCoefficients,
 }
