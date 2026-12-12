@@ -1,0 +1,11 @@
+788b51e8ce80f8324966ccc57cd5ee989063c7def91ff846a27cdff71c79ee9b  Cargo.lock
+e86bb787a3f8319d370e00ccbad5bd14b481a87161640d24ab08518e94accf2c  Cargo.toml
+feabfa29f0748d097c620e7ff55658f482a4e15d271af6de17c81313de6754e5  src/errors.rs
+888eb709ba5e99da6f8cc2404cb0ce0955da1f5abba909a04f39d2243fc26d35  src/lib.rs
+efe8584015bd35ba9d737232006dbd25adfc5a8ff82ffde6e346b3afe69b65b4  src/merkle.rs
+dfce321e22857d82abb854b4d434ac66fe838d630538218e6467b05a011feed0  src/poseidon.rs
+cbacf1454f03548ab551e8b6a058921a0c6c0bdfa09ad21816b8a3931c7dbeee  src/poseidon_params.rs
+1a254049ffa5daec4feb77428daf74066425d1f9f41e87d68c3b4929fb4a06ff  src/vk.rs
+72f12f9e5cc5bd31bfdcc05479cf61a8a67becffad959ce21999d2404084662b  src/zero_chain.rs
+
+In Solizardking/Dark-Protocol @ 975b1e1: Cargo.toml and src/*.rs live at dark-protocol/programs/dark-protocol/ (hashes identical; Cargo.lock differs and is not claimed identical).

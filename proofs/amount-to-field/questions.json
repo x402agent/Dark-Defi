@@ -1,0 +1,19 @@
+{
+  "project_id": "ecab0dea-b83b-48ca-84b6-f76b0237efe7",
+  "task": {
+    "project_id": "ecab0dea-b83b-48ca-84b6-f76b0237efe7",
+    "agent_task_id": "8f17875a-cc80-4424-8591-3769628f2569",
+    "status": "COMPLETE",
+    "budget_failure_reason": null,
+    "created_at": "2026-12-05T14:24:52.596136+00:00",
+    "last_updated_at": "2026-12-05T14:38:17.236712+00:00",
+    "started_at": "2026-12-05T14:24:55.405661+00:00",
+    "percent_complete": null,
+    "file_name": "internal-final.tar.gz",
+    "description": "ccepted. Record amount_to_field.totality as unr...",
+    "output_summary": "I've recorded `amount_to_field.totality` as **unresolved**: the verification tools can't currently track free memory. It is not a refutation, and no counterexample is claimed. The property's wording is unchanged, I didn't retry the final step, and `src/lib.rs` is untouched.\n\nThe Properties row stays in progress. Its comment now says:\n- **Why it's open:** a contract saying `amount_to_field` and the three standard-library functions it calls *always* return would be false. They all use stack memory, and the machine model has a finite address space, so that contract is not assumed.\n- **Evidence:** the fully proved `amount_to_field.encoding` (clauses 1\u20133 and no panics), plus two proved results from the earlier run:\n  1. Every execution is finite, has no undefined behaviour or panic, and returns the expected bytes if it returns.\n  2. Every execution does return, provided every nondeterministic step has an answer available throughout the run, such as a free address for each new stack allocation.\n- **Next step:** this property is the first to re-run once the tools can track free memory. There is no further work on it until then.\n\nI rebuilt the existing proofs of those three results this session with no changes. The build succeeded, no `sorry` remains, and only Lean's standard axioms are used.\n\n**Assumed, not proved from their bodies:**\n- `u64::to_be_bytes`, `<[u8; 32] as IndexMut<RangeFrom<usize>>>::index_mut` and `<[u8]>::copy_from_slice` behave as documented.\n- For the two results above, each of these three is also assumed never to run forever or abort.\n\n**Other assumptions:**\n- The `Location` statics passed to `index_mut` and `copy_from_slice` sit at valid, aligned addresses.\n- For the second result, the call starts in a correctly initialised single-threaded run.\n- As a standard environment assumption, every Rust object is smaller than \\(2^{56}\\) bytes.\n\n**Not verified:** that every call returns unconditionally, and the bodies of the three standard-library functions.",
+    "read_only": false,
+    "budget_failure_reason_name": null
+  },
+  "questions": []
+}
