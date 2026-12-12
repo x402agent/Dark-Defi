@@ -1,0 +1,37 @@
+name: Agave loopback compatibility
+on:
+  push:
+    branches: [clawd/agave-runtime-preflight]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Verify pinned Agave and start fresh local validator
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=$(mktemp -d /tmp/agave-canary.XXXXXXXX)
+          cd "$d"
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 2 \
+            https://github.com/anza-xyz/agave/releases/download/v4.5.0-rc.1/solana-release-x86_64-unknown-linux-gnu.tar.bz2 -o agave.tar.bz2
+          echo '64fa2f5e1df7d6e800ae1a8602e8fa5fcdfe2cd31c50b0a80d8e265be8fff724  agave.tar.bz2' | sha256sum --check
+          tar -xjf agave.tar.bz2 --wildcards '*solana-release/bin/solana-test-validator'
+          solana-release/bin/solana-test-validator --version
+          solana-release/bin/solana-test-validator --bind-address 127.0.0.1 --ledger "$d/ledger" --rpc-port 18899 --faucet-port 19900 > validator.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; tail -n 35 validator.log; if [[ -d ledger ]]; then grep -hiE "uring|panicked|permission denied" ledger/validator*.log | tail -n 15 || true; fi' EXIT
+          for i in $(seq 1 55); do
+            kill -0 "$pid" || exit 1
+            if curl -fsS --max-time 2 http://127.0.0.1:18899 -H 'Content-Type: application/json' \
+               --data '{"jsonrpc":"2.0","id":1,"method":"getVersion"}' > version.json 2>/dev/null &&
+               python3 -c 'import json; assert json.load(open("version.json"))["result"]["solana-core"]=="4.5.0-rc.1"'; then
+              cat version.json
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
