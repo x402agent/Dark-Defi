@@ -23,6 +23,9 @@
 
 </div>
 
+[Dark x402 article](https://protocol.darkx402.com/dark-protocol/article) · [Reproduce the circuit and check the proof evidence](research/privacy/ARTICLE.md)
+
+
 ---
 
 <div align="center">
