@@ -3,6 +3,7 @@ name = "dark-protocol-program"
 version = "0.1.0"
 description = "Created with Anchor"
 edition = "2021"
+rust-version = "1.84"
 
 [lib]
 crate-type = ["cdylib", "lib"]
@@ -21,7 +22,7 @@ custom-panic = []
 
 
 [dependencies]
-anchor-lang = "0.32.1"
+anchor-lang = "=0.32.1"
 
 
 [lints.rust]

@@ -110,7 +110,8 @@ jobs:
         run: |
           solana --version
           anchor --version
-          anchor build --provider.cluster localnet
+          anchor build --provider.cluster localnet -- --locked
+          git diff --exit-code -- Cargo.lock
           test -s "target/idl/$PROGRAM_NAME.json"
           test -s "target/deploy/$PROGRAM_NAME.so"
           sha256sum "target/deploy/$PROGRAM_NAME.so" "target/idl/$PROGRAM_NAME.json"
