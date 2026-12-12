@@ -1,0 +1,56 @@
+{
+  "title": "Dark Protocol: deposit binding (promise 3)",
+  "program": "dark_protocol::deposit on devnet program 2GmpuVGfFVfhiqUWrrhkkWBk3i8TpbTuqyiZNXETA5kL",
+  "site_promise": 3,
+  "source": {
+    "repo": "https://github.com/Solizardking/Dark-Protocol",
+    "path": "dark-protocol/programs/dark-protocol/src/",
+    "commit": "975b1e1f69ef518da8d57913c15e76975e9867ef",
+    "note": "The seven submitted .rs files and Cargo.toml are byte-identical to the files in this public repo at that commit (sha256 in source/MANIFEST.sha256). Not copied again here."
+  },
+  "assumptions": [
+    {
+      "by": "spec",
+      "text": "A1, A2, R1, R2, C1 (C1-CR only in clause (f)), L1, L2 and L3, as stated in spec/dark-protocol_spec.md. INV is not needed."
+    },
+    {
+      "by": "owner approval",
+      "text": "The AccountInfo, CpiContext and transfer-Err values that anchor-lang returns are valid Rust values."
+    },
+    {
+      "by": "owner approval",
+      "text": "The documented behaviour of each std function listed in the property's comments is treated as a stated assumption (u64::to_be_bytes, <[u8; 32] as IndexMut<RangeFrom<usize>>>::index_mut, <[u8]>::copy_from_slice, and the Frontier::insert helpers named in the question)."
+    },
+    {
+      "by": "owner approval",
+      "text": "Call-history parts of (b)-(d) and (f) (\"exactly once\", \"in this order\", the compared leaf is the one passed to Frontier::insert) are accepted at the level of the calls deposit makes to its callees' stated contracts, each contract call recorded once, in order. There is no theorem tying one execution to its sequence of machine-level calls."
+    },
+    {
+      "by": "Aristotle (standard)",
+      "text": "Every Rust object is smaller than 2^56 bytes."
+    },
+    {
+      "by": "Aristotle (scope)",
+      "text": "Release build for x86-64 Linux. Results describe calls that return; a panic is an allowed outcome."
+    }
+  ],
+  "not_verified": [
+    "The target_os = \"solana\" build. Its target-dependent dependency code is covered only by C1, L3 and R2.",
+    "The bodies of anchor-lang, solana-poseidon, ark-ff/ark-bn254, groth16-solana and the Rust std functions deposit uses.",
+    "Termination, compute units and stack size.",
+    "The deployed on-chain binary (the verdict is about the Rust source)."
+  ],
+  "lean_note": "The download contains only the public SepLogic vocabulary (Iris-based). The deposit-binding proof itself and its Lean statement are held by Aristotle and are NOT in the download, so they cannot be re-checked locally.",
+  "questions": "questions.json",
+  "recheck_kind": "service-only",
+  "spec_file": "spec/dark-protocol_spec.md",
+  "lean_files": [
+    "lean/SepLogic/Public.lean",
+    "lean/SepLogic/PublicGeneric.lean",
+    "lean/SepLogic/Pure.lean"
+  ],
+  "slug": "p4-deposit-binding",
+  "project_id": "2180d381-18d6-4ca8-a1d8-6053aa24aae7",
+  "url": "https://aristotle.harmonic.fun/projects/2180d381-18d6-4ca8-a1d8-6053aa24aae7",
+  "verdict_task_id": "1da23066-b7d3-4566-b10e-2ae7218a901d"
+}

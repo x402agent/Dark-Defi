@@ -682,13 +682,13 @@ The Dark Protocol Anchor program (`dark_protocol_program`) is fully implemented 
 | 🦞 **Clawd** — private Solana AI: sealed converse + shielded trade | ✅ Demo + ready for production model providers |
 | 🦞 SAS client (`sas-lib`) local workspace | ✅ Built from SAS source |
 | 🦞 Rust Anchor program — deposit / withdraw / shielded_transfer | ✅ Built · ID: `E8zL7h9qHjC7sMf2WCYhdqS5iLkYhPJ9yAhTfevo74jm` |
-| 🌑 ZK-SNARK circuits (Groth16 proofs) | Experimental off-chain note opening proof |
+| 🌑 ZK-SNARK circuits (Groth16 proofs) | Separate depth-20 withdrawal program and experimental note opening proof |
 | 🌑 Threshold ElGamal | 2-of-3 prototype and proposed public key registry. SBF build pending |
 | 🌑 FHE encrypted AMM | Experimental encrypted quotes against public reserves |
 | 🌑 Production jubjub curve ops | Real Jubjub in custody prototype. Legacy addresses unchanged |
 | ⚠️ Security audit | ⚠️ Not audited — alpha only |
 
-See the [private computation experiments](research/privacy/) for tests and limits. The v1 pool does not enforce these proofs or settle encrypted swaps.
+See the [program evidence](proofs/) and [private computation experiments](research/privacy/) for tests and limits. The v1 pool does not enforce these proofs or settle encrypted swaps.
 
 ---
 
@@ -739,7 +739,7 @@ Layer 7 ─── 🤖 AI Agents in TEE
 ┌─────────────────────────────────────────────────────┐
 │  What is NOT yet production-grade                   │
 │  ⚠️  Jubjub curve — hash-based approximation        │
-│  ⚠️  ZK proofs — placeholder (no Groth16 yet)       │
+│  ⚠️  Owner-signed pool has no ZK verifier           │
 │  ⚠️  On-chain settlement — Rust program roadmap      │
 │  ⚠️  No formal security audit                       │
 └─────────────────────────────────────────────────────┘

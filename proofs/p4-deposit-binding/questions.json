@@ -1,0 +1,40 @@
+{
+  "project_id": "2180d381-18d6-4ca8-a1d8-6053aa24aae7",
+  "task": {
+    "project_id": "2180d381-18d6-4ca8-a1d8-6053aa24aae7",
+    "agent_task_id": "1da23066-b7d3-4566-b10e-2ae7218a901d",
+    "status": "COMPLETE",
+    "budget_failure_reason": null,
+    "created_at": "2026-12-05T07:52:09.578860+00:00",
+    "last_updated_at": "2026-12-05T08:35:19.593602+00:00",
+    "started_at": "2026-12-05T07:52:10.505281+00:00",
+    "percent_complete": null,
+    "file_name": "internal-final.tar.gz",
+    "description": "sounds good",
+    "output_summary": "As you approved, `dark_protocol.deposit.binding` (P4) now treats the call-history parts at the level of the calls `deposit` makes to its callees' stated contracts. Under that reading the property is **proved**, and its Properties row is now marked `proved`. The results hold for the crate built in release mode for x86-64 Linux, which you approved earlier.\n\n**Proved (no undefined behaviour for any input; a panic is an allowed outcome; results describe calls that return):**\n- **(a) Error order:** `deposit` returns `ZeroAmount`, `ZeroCommitment`, `NonCanonicalFieldElement` and `TreeFull` in exactly the cases and order the spec gives. On each of these errors `pool` is unchanged, and no transfer, `Frontier::insert` call or event has happened.\n- **(b)\u2013(d) Leaf, transfer and insert:**\n  - Before the transfer, `leaf = poseidon2(&cm, &amount_to_field(amount))` is computed, and under C1 it returns `Ok`.\n  - `system_program::transfer` is called once, with `amount`. If it fails, `deposit` returns an `Err` and leaves `pool` unchanged. This is not claimed to be the same error value the CPI returned.\n  - `Frontier::insert` is then called once with `leaf`, on the frontier as it was on entry.\n  - On `Ok(())`, `pool.current_root` is the returned root and the only event is `NoteDeposited { cm, leaf, leaf_index, new_root }`.\n- **How \"once\" and \"in order\" are proved:** each individual call to a callee's stated contract is recorded once, in the order it is made.\n  - `poseidon2`, `system_program::transfer`, `Frontier::insert` and the `emit!` log are each called at most once, in that order.\n  - `deref_mut` on `pool` is called only after `Frontier::insert` returns `Ok`, once per `pool` field write: seven times on `Ok(())` and six times on the `ArithmeticOverflow` path.\n  - A separate check of the compiled control flow of `deposit`, which relies on no contract, agrees with these counts and finds no indirect calls.\n  - There is no theorem tying one execution to its sequence of machine-level calls.\n- **(e) `amount_to_field`:** it is injective on `u64`, bytes 0..24 are zero, and its value is below \\(2^{64} < r\\). This needs no cryptographic assumption.\n- **(f) Equal leaves:** with C1-CR as a hypothesis, two successful `deposit` calls whose recorded `Frontier::insert` calls had equal leaves had equal `cm` and `amount`.\n\n**Code covered:** proofs of the actual function bodies cover `deposit` and its closure, `amount_to_field`, `is_canonical_field_element`, `poseidon2`, `Frontier::insert`, `zero_chain`, `zero_chain_20`, `combine`, `RootHistory::push` and the `DarkError` \u2192 `u32` conversion.\n\n**Not verified:**\n- The `target_os = \"solana\"` build. Its target-dependent dependency code is covered only by C1, L3 and R2.\n- The bodies of anchor-lang, solana-poseidon, ark-ff/ark-bn254, groth16-solana and the Rust std functions `deposit` uses.\n- Termination, compute units and stack size are out of scope.\n\n**Assumed:**\n- From your spec: A1, A2, R1, R2, C1 (C1-CR only in (f)), L1, L2 and L3. INV is not needed.\n- With your approval: the `AccountInfo`, `CpiContext` and transfer-`Err` values that anchor-lang returns are valid Rust values.\n- With your approval: the documented behaviour of each std function listed in the property's comments.\n- Standard environment assumption, applying to all results: every Rust object is smaller than \\(2^{56}\\) bytes.\n\nIf any of these fails, the result says nothing about that case.",
+    "read_only": false,
+    "budget_failure_reason_name": null
+  },
+  "questions": [
+    {
+      "question_id": "9bac1e26-4c6e-5e4f-a5d5-ff626fe0284d",
+      "event_id": "56bc3c99-5913-5fb0-a304-a6d9419488b8",
+      "project_id": "2180d381-18d6-4ca8-a1d8-6053aa24aae7",
+      "agent_task_id": "1da23066-b7d3-4566-b10e-2ae7218a901d",
+      "content": "Thanks! To be sure I act on the right thing: `dark_protocol.deposit.binding` is still open only on (1) the \"exactly once / in this order\" parts of (b)\u2013(d) for the calls `deposit` makes, and (2) in (f), that the compared leaf is the one actually passed to `Frontier::insert`. Everything else is proved. Which of these did you mean by \"sounds good\"? I'll keep trying to close the open parts as stated while I wait.",
+      "suggestions": [
+        "Keep trying to prove the open parts exactly as stated in the spec; report them unresolved if that isn't possible",
+        "Accept the call-history parts as proved at the level of the calls `deposit` makes to its callees' stated contracts (each contract call recorded once, in order), and say so in the boundary",
+        "Leave the result as it is (unresolved on those parts) and just finalize"
+      ],
+      "response": "Accept the call-history parts as proved at the level of the calls `deposit` makes to its callees' stated contracts (each contract call recorded once, in order), and say so in the boundary",
+      "created_at": "2026-12-05T07:56:53.693533+00:00",
+      "updated_at": "2026-12-05T08:11:33.953382+00:00",
+      "blocking_since": null,
+      "ever_awaited": true,
+      "answered_at": "2026-12-05T08:11:32.322148+00:00",
+      "ignored_at": null,
+      "state": "ANSWERED"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[package]
+name = "amount_to_field"
+version = "0.1.0"
+edition = "2021"
+description = "Byte-for-byte slice of dark_protocol::poseidon::amount_to_field (ZOLana@42ec73feb), no dependencies."
+
+[lib]
+name = "amount_to_field"

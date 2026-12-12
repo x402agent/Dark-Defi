@@ -8,13 +8,23 @@
  * Instructions:
  *   initialize        — bootstrap ProtocolState PDA + pool vault
  *   deposit           — shield SOL + store encrypted note
- *   withdraw          — reveal nullifier, redeem SOL
+ *   withdraw          — reveal nullifier, redeem SOL (note owner must sign)
  *   shielded_transfer — spend one note, create two new notes (payment + change)
+ *                       (note owner must sign; each output names its owner)
+ *   post_ciphertext   — attach the encrypted note to a transfer output
+ *                       (the transfer's sender, once per note)
  *
  * Design notes (v1):
  *   - Fixed-size ciphertext arrays (no heap allocation — smaller binary)
  *   - Merkle root is maintained off-chain by the SDK (no sha2 dependency)
  *   - Nullifier uniqueness enforced via PDA collision
+ *   - Spend authorization: every note records an `owner` (the spend
+ *     authority). `withdraw` and `shielded_transfer` require that owner's
+ *     signature, so a third party cannot redeem someone else's unspent note.
+ *     v1 does not verify a zero-knowledge proof; ownership is public.
+ *   - Two 580-byte Sapling ciphertexts cannot fit in one Solana transaction
+ *     (1232-byte limit), so `shielded_transfer` creates the output notes and
+ *     each output's ciphertext is attached by a follow-up `post_ciphertext`.
  */
 
 use anchor_lang::prelude::*;
@@ -98,7 +108,9 @@ pub mod dark_protocol_program {
         note.spent           = false;
         note.note_index      = note_index;
         note.slot            = Clock::get()?.slot;
-        note.depositor       = ctx.accounts.depositor.key();
+        note.owner           = ctx.accounts.depositor.key();
+        note.ciphertext_authority = ctx.accounts.depositor.key();
+        note.ciphertext_posted    = true;
         note.bump            = ctx.bumps.shielded_note;
 
         emit!(NoteDeposited { commitment, amount, note_index, slot: note.slot });
@@ -107,7 +119,8 @@ pub mod dark_protocol_program {
 
     // ── withdraw ────────────────────────────────────────────────────────────
 
-    /// Withdraw SOL by presenting a nullifier that proves note ownership.
+    /// Withdraw SOL from a note. Only the note's `owner` may sign; the SOL can
+    /// go to any `recipient` account.
     pub fn withdraw(
         ctx: Context<Withdraw>,
         nullifier: [u8; 32],
@@ -153,14 +166,10 @@ pub mod dark_protocol_program {
         input_nullifier: [u8; 32],
         output_commitment_1: [u8; 32],
         output_commitment_2: [u8; 32],
-        enc_ciphertext_1: [u8; ENC_NOTE_SIZE],
-        enc_ciphertext_2: [u8; ENC_NOTE_SIZE],
-        out_ciphertext_1: [u8; OUT_CIPHER_SIZE],
-        out_ciphertext_2: [u8; OUT_CIPHER_SIZE],
-        ephemeral_key_1: [u8; 32],
-        ephemeral_key_2: [u8; 32],
         amount_1: u64,
         amount_2: u64,
+        owner_1: Pubkey,
+        owner_2: Pubkey,
     ) -> Result<()> {
         let input_note = &mut ctx.accounts.input_note;
         require!(!input_note.spent, DarkError::NoteAlreadySpent);
@@ -181,27 +190,27 @@ pub mod dark_protocol_program {
 
         let note1             = &mut ctx.accounts.output_note_1;
         note1.commitment      = output_commitment_1;
-        note1.enc_ciphertext  = enc_ciphertext_1;
-        note1.out_ciphertext  = out_ciphertext_1;
-        note1.ephemeral_key   = ephemeral_key_1;
+        // enc/out ciphertext and ephemeral key stay zeroed (fresh `init`) until post_ciphertext.
         note1.amount          = amount_1;
         note1.spent           = false;
         note1.note_index      = state.note_count;
         note1.slot            = slot;
-        note1.depositor       = sender;
+        note1.owner           = owner_1;
+        note1.ciphertext_authority = sender;
+        note1.ciphertext_posted    = false;
         note1.bump            = ctx.bumps.output_note_1;
         state.note_count = state.note_count.checked_add(1).ok_or(DarkError::NoteOverflow)?;
 
         let note2             = &mut ctx.accounts.output_note_2;
         note2.commitment      = output_commitment_2;
-        note2.enc_ciphertext  = enc_ciphertext_2;
-        note2.out_ciphertext  = out_ciphertext_2;
-        note2.ephemeral_key   = ephemeral_key_2;
+        // enc/out ciphertext and ephemeral key stay zeroed (fresh `init`) until post_ciphertext.
         note2.amount          = amount_2;
         note2.spent           = false;
         note2.note_index      = state.note_count;
         note2.slot            = slot;
-        note2.depositor       = sender;
+        note2.owner           = owner_2;
+        note2.ciphertext_authority = sender;
+        note2.ciphertext_posted    = false;
         note2.bump            = ctx.bumps.output_note_2;
         state.note_count = state.note_count.checked_add(1).ok_or(DarkError::NoteOverflow)?;
 
@@ -212,6 +221,25 @@ pub mod dark_protocol_program {
             amount_1,
             amount_2,
         });
+        Ok(())
+    }
+
+    // ── post_ciphertext ─────────────────────────────────────────────────────
+
+    /// Attach the encrypted note payload to an output of `shielded_transfer`.
+    /// Only that transfer's sender may post, and only once per note.
+    pub fn post_ciphertext(
+        ctx: Context<PostCiphertext>,
+        enc_ciphertext: [u8; ENC_NOTE_SIZE],
+        out_ciphertext: [u8; OUT_CIPHER_SIZE],
+        ephemeral_key: [u8; 32],
+    ) -> Result<()> {
+        let note = &mut ctx.accounts.note;
+        require!(!note.ciphertext_posted, DarkError::CiphertextAlreadyPosted);
+        note.enc_ciphertext    = enc_ciphertext;
+        note.out_ciphertext    = out_ciphertext;
+        note.ephemeral_key     = ephemeral_key;
+        note.ciphertext_posted = true;
         Ok(())
     }
 }
@@ -275,7 +303,7 @@ pub struct Deposit<'info> {
         seeds  = [b"note", commitment.as_ref()],
         bump,
     )]
-    pub shielded_note: Account<'info, ShieldedNote>,
+    pub shielded_note: Box<Account<'info, ShieldedNote>>,
 
     /// CHECK: SOL vault.
     #[account(
@@ -300,12 +328,13 @@ pub struct Withdraw<'info> {
         mut,
         seeds = [b"note", shielded_note.commitment.as_ref()],
         bump  = shielded_note.bump,
+        constraint = shielded_note.owner == owner.key() @ DarkError::NotNoteOwner,
     )]
-    pub shielded_note: Account<'info, ShieldedNote>,
+    pub shielded_note: Box<Account<'info, ShieldedNote>>,
 
     #[account(
         init,
-        payer  = recipient,
+        payer  = owner,
         space  = NullifierRecord::LEN,
         seeds  = [b"nullifier", nullifier.as_ref()],
         bump,
@@ -320,8 +349,13 @@ pub struct Withdraw<'info> {
     )]
     pub pool_vault: AccountInfo<'info>,
 
+    /// The note's spend authority. Must sign and pays for the nullifier record.
     #[account(mut)]
-    pub recipient: Signer<'info>,
+    pub owner: Signer<'info>,
+
+    /// Receives the withdrawn SOL. Any system account; does not need to sign.
+    #[account(mut)]
+    pub recipient: SystemAccount<'info>,
     pub system_program: Program<'info, System>,
 }
 
@@ -339,8 +373,9 @@ pub struct ShieldedTransfer<'info> {
         mut,
         seeds = [b"note", input_note.commitment.as_ref()],
         bump  = input_note.bump,
+        constraint = input_note.owner == sender.key() @ DarkError::NotNoteOwner,
     )]
-    pub input_note: Account<'info, ShieldedNote>,
+    pub input_note: Box<Account<'info, ShieldedNote>>,
 
     #[account(
         init,
@@ -358,7 +393,7 @@ pub struct ShieldedTransfer<'info> {
         seeds  = [b"note", output_commitment_1.as_ref()],
         bump,
     )]
-    pub output_note_1: Account<'info, ShieldedNote>,
+    pub output_note_1: Box<Account<'info, ShieldedNote>>,
 
     #[account(
         init,
@@ -367,11 +402,24 @@ pub struct ShieldedTransfer<'info> {
         seeds  = [b"note", output_commitment_2.as_ref()],
         bump,
     )]
-    pub output_note_2: Account<'info, ShieldedNote>,
+    pub output_note_2: Box<Account<'info, ShieldedNote>>,
 
     #[account(mut)]
     pub sender: Signer<'info>,
     pub system_program: Program<'info, System>,
+}
+
+#[derive(Accounts)]
+pub struct PostCiphertext<'info> {
+    #[account(
+        mut,
+        seeds = [b"note", note.commitment.as_ref()],
+        bump  = note.bump,
+        constraint = note.ciphertext_authority == authority.key() @ DarkError::NotCiphertextAuthority,
+    )]
+    pub note: Box<Account<'info, ShieldedNote>>,
+
+    pub authority: Signer<'info>,
 }
 
 // ─── state ────────────────────────────────────────────────────────────────────
@@ -397,8 +445,13 @@ pub struct ShieldedNote {
     pub spent:         bool,                  // 1
     pub note_index:    u64,                   // 8
     pub slot:          u64,                   // 8
-    pub depositor:     Pubkey,                // 32
+    /// Spend authority: the only key that may withdraw or transfer this note.
+    pub owner:         Pubkey,                // 32
     pub bump:          u8,                    // 1
+    /// Who may attach the ciphertext (the depositor, or the transfer sender).
+    pub ciphertext_authority: Pubkey,         // 32
+    /// Whether enc/out ciphertext and ephemeral key have been written.
+    pub ciphertext_posted: bool,              // 1
 }
 impl ShieldedNote {
     pub const LEN: usize = 8    // discriminator
@@ -410,9 +463,11 @@ impl ShieldedNote {
         + 1                     // spent
         + 8                     // note_index
         + 8                     // slot
-        + 32                    // depositor
-        + 1;                    // bump
-    // Total: 8+32+580+80+32+8+1+8+8+32+1 = 790
+        + 32                    // owner
+        + 1                     // bump
+        + 32                    // ciphertext_authority
+        + 1;                    // ciphertext_posted
+    // Total: 8+32+580+80+32+8+1+8+8+32+1+32+1 = 823
 }
 
 #[account]
@@ -466,6 +521,12 @@ pub enum DarkError {
     AmountMismatch,
     #[msg("Note count overflow")]
     NoteOverflow,
+    #[msg("Signer is not the owner of this note")]
+    NotNoteOwner,
+    #[msg("Note ciphertext has already been posted")]
+    CiphertextAlreadyPosted,
+    #[msg("Signer may not post this note's ciphertext")]
+    NotCiphertextAuthority,
     #[msg("Invalid custody coefficients")]
     InvalidCoefficients,
 }

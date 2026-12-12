@@ -1,0 +1,30 @@
+{
+  "project_id": "ecab0dea-b83b-48ca-84b6-f76b0237efe7",
+  "project_name": "quick-dp-amount-to-field",
+  "url": "https://aristotle.harmonic.fun/projects/ecab0dea-b83b-48ca-84b6-f76b0237efe7",
+  "verdict_task_id": "2abcf799-2eb9-4910-ad98-c76b2d59ec1d",
+  "verdict_task_status": "COMPLETE_WITH_ERRORS",
+  "verdict_task_started_at_utc": "2026-12-05T04:56:51.701199+00:00",
+  "verdict_task_last_updated_utc": "2026-12-05T05:50:58.058271+00:00",
+  "all_tasks": [
+    {
+      "agent_task_id": "8f17875a-cc80-4424-8591-3769628f2569",
+      "status": "COMPLETE",
+      "created_at": "2026-12-05T14:24:52.596136+00:00",
+      "last_updated_at": "2026-12-05T14:38:17.236712+00:00"
+    },
+    {
+      "agent_task_id": "d4698c6a-e178-4683-a194-b3fafc712261",
+      "status": "COMPLETE_WITH_ERRORS",
+      "created_at": "2026-12-05T11:29:23.999633+00:00",
+      "last_updated_at": "2026-12-05T11:55:16.934790+00:00"
+    },
+    {
+      "agent_task_id": "2abcf799-2eb9-4910-ad98-c76b2d59ec1d",
+      "status": "COMPLETE_WITH_ERRORS",
+      "created_at": "2026-12-05T04:56:50.799682+00:00",
+      "last_updated_at": "2026-12-05T05:50:58.058271+00:00"
+    }
+  ],
+  "note_zone": "All timestamps are UTC as returned by the Aristotle API."
+}

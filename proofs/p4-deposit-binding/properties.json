@@ -1,0 +1,31 @@
+{
+  "project_id": "2180d381-18d6-4ca8-a1d8-6053aa24aae7",
+  "declarations": [
+    {
+      "project_id": "2180d381-18d6-4ca8-a1d8-6053aa24aae7",
+      "declaration_id": "dark-protocol-deposit-binding",
+      "declaration_type": 1,
+      "source": 2,
+      "name": "dark_protocol.deposit.binding",
+      "status": 3,
+      "failure_reason": null,
+      "evidence": null,
+      "evidence_message": null,
+      "filename": "",
+      "source_file": "src/lib.rs",
+      "source_line": 130,
+      "source_anchor": "    pub fn deposit(ctx: Context<Deposit>, amount: u64, cm: [u8; 32]) -> Result<()> {",
+      "lean_code": null,
+      "description": "P4 for `dark_protocol::deposit(ctx, amount, cm)` (partial correctness, no undefined behaviour; a panic is an allowed outcome). (a) Before any write to `pool` and before the transfer CPI, it returns `Err(ZeroAmount)` if `amount == 0`, else `Err(ZeroCommitment)` if `cm == [0u8; 32]`, else `Err(NonCanonicalFieldElement)` if `!is_canonical_field_element(&cm)`; it then computes `leaf` and returns `Err(TreeFull)` if `pool.next_leaf_index >= MAX_LEAVES`. These are the first four possible error returns, in this order. On each of them `pool` is unchanged, and no CPI, `Frontier::insert` call or event has happened. (b) Every path that reaches the CPI first computed `leaf = poseidon2(&cm, &amount_to_field(amount))`, which under C1 returns `Ok`. (c) `anchor_lang::system_program::transfer` from `depositor` to `vault` is issued exactly once, with `amount`, the same value passed to `amount_to_field`. If it returns `Err`, the handler returns an `Err` (an error of the transfer's error type) without writing `pool`, calling `Frontier::insert` or emitting an event. (d) Otherwise `Frontier::insert` is called exactly once, with `leaf`, on `Frontier { filled: pool.frontier, next_leaf_index: pool.next_leaf_index }` taken from entry. On `Ok(())`, that call returned `Ok(new_root)`, `pool.current_root == new_root`, and the only event, emitted after it, is `NoteDeposited { cm, leaf, leaf_index: <entry pool.next_leaf_index>, new_root }`. (e) `amount_to_field` is injective on `u64`, its bytes 0..24 are zero, and its value is `< 2^64 < r`. (f) Under C1-CR as a hypothesis, two successful deposits that insert equal leaves have equal `cm` and `amount`. Call counts and order in (b)\u2013(d), and the inserted leaf in (f), are established at the level of the calls `deposit` makes to its callees' stated contracts (your approved reading).",
+      "artifact_paths": [],
+      "created_at": "2026-12-05T02:01:56.446727+00:00",
+      "last_updated": "2026-12-05T08:28:54.942823+00:00",
+      "unchecked": false,
+      "declaration_type_name": "PROPERTY",
+      "source_name": "USER",
+      "status_name": "PROVED",
+      "failure_reason_name": null
+    }
+  ],
+  "pagination_key": null
+}

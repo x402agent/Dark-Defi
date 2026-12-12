@@ -1,0 +1,56 @@
+{
+  "title": "Dark Protocol: amount_to_field encoding",
+  "program": "dark_protocol::poseidon::amount_to_field (slice of the Dark Protocol program)",
+  "source": {
+    "repo": "https://github.com/Solizardking/Dark-Protocol",
+    "path": "dark-protocol/programs/dark-protocol/src/poseidon.rs lines 97-103",
+    "commit": "975b1e1f69ef518da8d57913c15e76975e9867ef",
+    "note": "source/src/lib.rs is byte-identical to those 7 lines (verified with cmp). sha256 443e231b584199e0f6eca29d65dbecf2bde54f813908fa55e8c25e3d50d21aa2."
+  },
+  "assumptions": [
+    {
+      "by": "owner approval",
+      "text": "u64::to_be_bytes returns the 8 big-endian bytes of its input and does not panic."
+    },
+    {
+      "by": "owner approval",
+      "text": "<[u8; 32] as IndexMut<RangeFrom<usize>>>::index_mut: for start <= 32, it returns a &mut [u8] of length 32 - start that borrows arr[start..], and does not panic. When the borrow ends, the array holds its first start bytes followed by whatever was written through the slice."
+    },
+    {
+      "by": "owner approval",
+      "text": "<[u8]>::copy_from_slice: for slices of equal length, it copies src into dst, returns (), does not panic, and leaves src unchanged."
+    },
+    {
+      "by": "Aristotle",
+      "text": "The program's statics (the Location records passed to the #[track_caller] calls index_mut and copy_from_slice) sit at valid, aligned addresses."
+    },
+    {
+      "by": "Aristotle (standard)",
+      "text": "Every Rust object is smaller than 2^56 bytes (the objects here are at most 32 bytes)."
+    },
+    {
+      "by": "Aristotle (scope)",
+      "text": "Release profile, x86-64, debug assertions off."
+    }
+  ],
+  "not_verified": [
+    "The bodies of the three standard-library functions above.",
+    "Termination: amount_to_field.totality is unresolved (FAILED / INCOMPLETE in the API). It is not a refutation and no counterexample is claimed."
+  ],
+  "lean_note": "Spec/AmountToField/{Model,Contract}.lean state the property; Spec/BUILD.md says building them checks that the public specification compiles and does not rerun the implementation proofs.",
+  "recheck_kind": "spec-compiles",
+  "spec_file": "spec/amount_to_field_spec.md",
+  "lean_files": [
+    "lean/Spec/AmountToField/Model.lean",
+    "lean/Spec/AmountToField/Contract.lean",
+    "lean/Spec/Rust.lean",
+    "lean/Spec/BUILD.md",
+    "lean/SepLogic/Public.lean",
+    "lean/SepLogic/PublicGeneric.lean",
+    "lean/SepLogic/Pure.lean"
+  ],
+  "slug": "amount-to-field",
+  "project_id": "ecab0dea-b83b-48ca-84b6-f76b0237efe7",
+  "url": "https://aristotle.harmonic.fun/projects/ecab0dea-b83b-48ca-84b6-f76b0237efe7",
+  "verdict_task_id": "2abcf799-2eb9-4910-ad98-c76b2d59ec1d"
+}
