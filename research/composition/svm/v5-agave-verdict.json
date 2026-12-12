@@ -1,0 +1,230 @@
+{
+  "result": "PASS",
+  "unshield": {
+    "succeeded": {
+      "signature": "YGujiTUvSotNdEy2C49eKt8gtvpWpveAkJRy2xsWZ2PWdRGG4RSTnZns5vnhLo2k1BeE6mqzrkcBtLTdvEaRRR9",
+      "slot": 49,
+      "bytes": 714,
+      "cu": 145754,
+      "err": null
+    },
+    "changedRecipientRejected": {
+      "signature": "3HakeoHg5fDCxtG9922eupnXtgPXms5PEKSan8xdN96XkJkgWtV34knnDL6xqMCHjNFpwVCim82X5cZNQXXVxsJJ",
+      "slot": 46,
+      "bytes": 714,
+      "cu": 138853,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 5
+          }
+        ]
+      }
+    },
+    "changedAmountRejected": {
+      "signature": "5VriwHPxN3hr6fj7pLLHojFaLTmjW71VuzDZk5pGGt5wytqQWAAzZLzUqSZzaqQTyBwx2Cn66qnfrgv8WJpiVGuL",
+      "slot": 47,
+      "bytes": 714,
+      "cu": 138853,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 5
+          }
+        ]
+      }
+    },
+    "expiredRejected": {
+      "signature": "RnDwL9ULUU5P28SArWLYwdNf45VmDTi3SKXu5t6waBLrPc1XG2KZW1qUo13heKoKENjy6j62k4msgZ91BnN5n1e",
+      "slot": 48,
+      "bytes": 714,
+      "cu": 16155,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 2
+          }
+        ]
+      }
+    },
+    "replayRejected": {
+      "signature": "5QtRjfpTHVdRfwyKyqTG5vXCFdxatnF8cNqb2rbTBdHiDpKHaLmtt3ZSoXGj3HjCUzB67eiS3Dyn42uEbpE6fCwc",
+      "slot": 50,
+      "bytes": 714,
+      "cu": 16395,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 8
+          }
+        ]
+      }
+    },
+    "recipientAmount": 41,
+    "finalVaultBalances": [
+      0,
+      0,
+      1001,
+      2000
+    ]
+  },
+  "scope": "Agave loopback, transaction-created test market and complete round trip",
+  "token_setup": {
+    "create_and_initialize_mints": {
+      "signature": "4PDrjy2qstgM48D5ZHGgK1m4zKkY6g7zjKHjmvWaywNQ6vTpUF6eMu7juifw2hECuLyrNrXfgaJYB9yAbWqDcvPf",
+      "slot": 35,
+      "bytes": 604,
+      "cu": 6010
+    },
+    "create_pool_vaults_and_depositor_account": {
+      "signature": "5yKyEEdKDrkHQYsa5yAF32VwbZGDttz8aNLwz2ZHTnSbLyMCN1bWUVVpQdrpwb2s97GRnr9NboSjzy6AARTqo9qR",
+      "slot": 36,
+      "bytes": 850,
+      "cu": 13242
+    },
+    "create_market_marker_and_vaults": {
+      "signature": "5JFWaFyWmjfJx1FsXrQf9mvZQHH5hwFLC8uUBeAMHKWD7aeoFM3woLygwkAWp5HDLd1ZwoZNnKpg22yeLahT3mvf",
+      "slot": 37,
+      "bytes": 811,
+      "cu": 9028
+    },
+    "mint_test_inventory": {
+      "signature": "3Njys9UnGMSFgGHbvHUWvKt5Nd7Cn4k1L32ApWUJsqvhPpYUUvEAh63WuKwemUZCXKhojwRRMgExPLGU8oG7oXuY",
+      "slot": 38,
+      "bytes": 413,
+      "cu": 13623
+    }
+  },
+  "agave": {
+    "feature-set": 2142755730,
+    "solana-core": "2.3.13"
+  },
+  "genesis": "F4WaUp3ygSbtW7m8p4oY2FHktqN1MGQmkiaecpk5ZGZM",
+  "bootstrap": {
+    "initialize": {
+      "signature": "2BkYyAagW8w7qwQSzxCx3koSHJExVn2G9ui4wkRMZceDmWuaxT83oeENWdDCVJ2Af6SUP6uBkkBaQxHGahQFiDvj",
+      "slot": 39,
+      "bytes": 279,
+      "cu": 27286
+    },
+    "deposit": {
+      "signature": "4peUTUijJoHQFfEBMnHrmM5E5cRJmPvJzefwuWrGqrMpdbhiuXmqWsbjWDL9ErSN2ph9RNgHectFkmZkKDnfCLU6",
+      "slot": 41,
+      "bytes": 385,
+      "cu": 62247
+    },
+    "overdrawRejected": true
+  },
+  "elf_sha256": "2b504a42625a2cc6106934ef38104f19a05f047b9fc25ecebdc371fc0834aa18",
+  "early": {
+    "signature": "4fUVYwHitsYwyiiWXbMtExpFR2ecAW8MA3BFxktUtmcapSYB9gdoXwhSjzokLmG9nxhis4xdcYe8oAN4FBdvzQxd",
+    "slot": 42,
+    "bytes": 919,
+    "cu": 20171,
+    "error": {
+      "InstructionError": [
+        1,
+        {
+          "Custom": 3
+        }
+      ]
+    },
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 invoke [1]",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 consumed 20021 of 1359850 compute units",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 failed: custom program error: 0x3"
+    ]
+  },
+  "first": {
+    "signature": "4D5ukzWMSjtVjrXjK2o4H6R2Rq5zsegiSet9yKxtkBFLTBrd7KLA7ci7cCWxgbyDgXNQpderMaRgaJjRJzwer9wy",
+    "slot": 43,
+    "bytes": 919,
+    "cu": 232344,
+    "error": null,
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 invoke [1]",
+      "Program log: fixture Groth16 accepted",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program log: Instruction: Transfer",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1202975 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program log: fixture SPL input transferred",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+      "Program log: Instruction: Transfer",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1178369 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program log: fixture SPL output transferred",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 21699 of 1195036 compute units",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success",
+      "Program log: fixture output appended to v2 tree",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 consumed 232194 of 1369850 compute units",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 success"
+    ]
+  },
+  "second": {
+    "signature": "36Apcpe9HrqjdnjSp5RpXgPohVrY1LJULwXM9iQvkHF825ivw1SodnsCKoCDTtKMKMZbqPmyx68mMLq1MVMBvn2S",
+    "slot": 44,
+    "bytes": 919,
+    "cu": 232396,
+    "error": null,
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 invoke [1]",
+      "Program log: fixture Groth16 accepted",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program log: Instruction: Transfer",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1212925 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program log: fixture SPL input transferred",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+      "Program log: Instruction: Transfer",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1188317 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program log: fixture SPL output transferred",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 21701 of 1204986 compute units",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success",
+      "Program log: fixture output appended to v2 tree",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 consumed 232246 of 1379850 compute units",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 success"
+    ]
+  },
+  "replay": {
+    "signature": "2m24bnb4b2ueK7nBzBadV3KV5WhGimGpLztbyR2MwGzSSh1ofM8sGoq7P3FkyzzyGRKCQAzC6EpBFviJ2Rw4vvSk",
+    "slot": 45,
+    "bytes": 919,
+    "cu": 19961,
+    "error": {
+      "InstructionError": [
+        1,
+        {
+          "Custom": 8
+        }
+      ]
+    },
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 invoke [1]",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 consumed 19811 of 1389850 compute units",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 failed: custom program error: 0x8"
+    ]
+  },
+  "finalBalances": [
+    41,
+    0,
+    1001,
+    2000
+  ],
+  "finalRoot": "0719b5118cb804e018f2812702765e5c9e03da22b233460f43a3efa43e2a08d4"
+}

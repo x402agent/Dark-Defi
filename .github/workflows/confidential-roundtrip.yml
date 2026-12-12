@@ -1,0 +1,66 @@
+name: Confidential round trip
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-roundtrip:
+    name: Dark DeFi V5 — local round trip
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+          cache: npm
+          cache-dependency-path: research/privacy/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked circuit dependencies
+        run: npm ci --ignore-scripts
+        working-directory: research/privacy
+      - name: Install replay dependencies
+        run: >-
+          python -m pip install --only-binary=:all: solders==0.29.0 jsonalias==0.1.1 typing_extensions==4.16.0
+      - name: Install pinned Agave and SBF platform-tools
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/platform-tools"
+          mkdir -p "$tools"
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 3 -o "$RUNNER_TEMP/platform-tools.tar.bz2" \
+            https://github.com/anza-xyz/platform-tools/releases/download/v1.48/platform-tools-linux-x86_64.tar.bz2
+          echo "a9d3157f937d5f6faf4321a35a8035e0f827114a663b0150db492e893ec27597  $RUNNER_TEMP/platform-tools.tar.bz2" | sha256sum --check
+          tar -xjf "$RUNNER_TEMP/platform-tools.tar.bz2" -C "$tools"
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 3 -o "$RUNNER_TEMP/agave.tar.bz2" \
+            https://github.com/anza-xyz/agave/releases/download/v2.3.13/solana-release-x86_64-unknown-linux-gnu.tar.bz2
+          tar -xjf "$RUNNER_TEMP/agave.tar.bz2" -C "$RUNNER_TEMP" --wildcards '*solana-release/bin/solana-test-validator'
+          "$RUNNER_TEMP/solana-release/bin/solana-test-validator" --version
+          "$tools/rust/bin/rustc" --version
+          rm -f "$RUNNER_TEMP/platform-tools.tar.bz2" "$RUNNER_TEMP/agave.tar.bz2"
+      - name: Test the evidence gate
+        run: python -B research/composition/svm/test_roundtrip_verdict.py
+      - name: Rebuild and replay from a fresh ledger
+        run: |
+          bash research/composition/svm/check-roundtrip.sh \
+            "$RUNNER_TEMP/platform-tools" \
+            "$RUNNER_TEMP/solana-release/bin/solana-test-validator" \
+            "$RUNNER_TEMP/v5-verdict.json"
+          git diff --exit-code -- research/composition/svm/Cargo.lock
+      - name: Upload only local test receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dark-defi-v5-local-verdict
+          path: ${{ runner.temp }}/v5-verdict.json
+          if-no-files-found: error
+          retention-days: 14

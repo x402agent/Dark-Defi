@@ -15,13 +15,27 @@
 [![CI](https://github.com/x402agent/dark-defi/actions/workflows/ci.yml/badge.svg)](https://github.com/x402agent/dark-defi/actions/workflows/ci.yml)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Anchor](https://img.shields.io/badge/Anchor-0.32.1-9945FF?style=flat-square)](https://www.anchor-lang.com/)
-[![Solana](https://img.shields.io/badge/Solana-Mainnet%20Ready-9945FF?style=flat-square&logo=solana&logoColor=white)](https://solana.com)
+[![Solana](https://img.shields.io/badge/Solana-Localnet%20Research-9945FF?style=flat-square&logo=solana&logoColor=white)](https://solana.com)
 [![License](https://img.shields.io/badge/License-Apache%202.0-00ff41?style=flat-square)](LICENSE)
 [![Alpha](https://img.shields.io/badge/Status-Alpha-ff6600?style=flat-square)](https://github.com/x402agent/dark-defi)
 [![Zcash](https://img.shields.io/badge/Zcash-Sapling%20Port-F4B728?style=flat-square)](https://z.cash)
 [![Deploy on Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/x402agent/dark-defi&root=darkswap)
 
 </div>
+
+## Composable Confidential DeFi on Solana
+
+Shield once, then use a private balance with reviewed Solana adapters. The
+goal is one relayer-signed transaction per synchronous action, with no need
+for the user's wallet to sign that execution. Swaps come first; lending, LP
+and perps have separate adapter and custody requirements.
+
+**Research status:** the exact-fill Groth16 swap proof and rollback model pass
+locally. An isolated SBF canary verifies proof-backed classic SPL settlement and
+rollback with disposable balances and a fixed test market. No public
+confidential adapters or deposits are enabled by this work.
+See the [architecture and release gates](research/composition/RELEASE-GATES.md)
+and [how this fits Dark Protocol](research/composition/DARK-PROTOCOL.md).
 
 [Dark x402 article](https://protocol.darkx402.com/dark-protocol/article) · [Reproduce the circuit and check the proof evidence](research/privacy/ARTICLE.md)
 

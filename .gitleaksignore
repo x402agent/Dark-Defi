@@ -1,0 +1,5 @@
+# Exact fingerprints only. Keep all default rules enabled.
+# This Python line emits a Rust public verification-key declaration, not key material.
+ab4ca1040676ac214ef974359a72368daf53be12:research/composition/svm/prepare_vk.py:generic-api-key:29
+# These Rust fields compare two public SPL account addresses to prevent self-transfer.
+ab4ca1040676ac214ef974359a72368daf53be12:research/composition/svm/src/v2.rs:generic-api-key:319

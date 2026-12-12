@@ -1,0 +1,81 @@
+{
+  "litesvm": {
+    "result": "PASS",
+    "scope": "SBF fixture; classic SPL CPIs and disposable balances, no validator RPC",
+    "solders": "0.29.0",
+    "elf_sha256": "7b72fadd967f4483fc75b60000f6d198f5a4e38a955d9af2d86eac95e8d39ad5",
+    "packet_bytes": 919,
+    "signatures": 1,
+    "settle_cu": 153892,
+    "rollback_cu": 153994,
+    "checks": [
+      "proof accepted",
+      "post-CPI abort rolls back spend marker and all four token balances",
+      "same proof succeeds after market reset",
+      "no replay",
+      "modified intent rejected"
+    ]
+  },
+  "agave": {
+    "result": "PASS",
+    "rollback": {
+      "agave": {
+        "feature-set": 2142755730,
+        "solana-core": "2.3.13"
+      },
+      "bytes": 919,
+      "cu": 163823,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 invoke [1]",
+        "Program log: fixture Groth16 accepted",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program log: Instruction: Transfer",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1257054 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program log: fixture SPL input transferred",
+        "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [2]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program log: Instruction: Transfer",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1232503 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program log: fixture SPL output transferred",
+        "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 21640 of 1249121 compute units",
+        "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success",
+        "Program log: fixture rejected post-CPI deltas",
+        "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 consumed 163673 of 1389850 compute units",
+        "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 failed: custom program error: 0x6"
+      ]
+    },
+    "settlement": {
+      "agave": {
+        "feature-set": 2142755730,
+        "solana-core": "2.3.13"
+      },
+      "bytes": 919,
+      "cu": 163721,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 invoke [1]",
+        "Program log: fixture Groth16 accepted",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program log: Instruction: Transfer",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1267054 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program log: fixture SPL input transferred",
+        "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [2]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program log: Instruction: Transfer",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1242503 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program log: fixture SPL output transferred",
+        "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 21640 of 1259121 compute units",
+        "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success",
+        "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 consumed 163571 of 1399850 compute units",
+        "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 success"
+      ]
+    }
+  }
+}
