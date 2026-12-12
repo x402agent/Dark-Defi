@@ -110,7 +110,12 @@ jobs:
         run: |
           solana --version
           anchor --version
-          anchor build --provider.cluster localnet -- --locked
+          # Anchor 0.32.1 strips the first separator. Agave's build-sbf
+          # needs the second to forward --locked to the bundled Cargo.
+          anchor build --provider.cluster localnet --no-idl -- -- --locked
+          # IDL generation invokes host Cargo directly, with only one separator.
+          mkdir -p target/idl
+          anchor idl build --out "target/idl/$PROGRAM_NAME.json" -- --locked
           git diff --exit-code -- Cargo.lock
           test -s "target/idl/$PROGRAM_NAME.json"
           test -s "target/deploy/$PROGRAM_NAME.so"

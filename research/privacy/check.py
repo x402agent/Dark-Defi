@@ -29,7 +29,22 @@ manifest = evidence / "p4-deposit-binding/source/MANIFEST.sha256"
 lines = manifest.read_text().splitlines()
 sources = [line for line in lines if re.fullmatch(r"[0-9a-f]{64}  (Cargo.toml|src/\w+\.rs)", line)]
 require(len(sources) == 8, "source count")
-check(program, sources)
+# The evidence bundle is historical. All seven Rust files must still be
+# byte-identical. Accept only the two exact build-metadata edits from PR #8
+# in the current Cargo.toml; never rewrite historical evidence to match.
+historical_manifest, = [row for row in sources if row.endswith("  Cargo.toml")]
+expected_digest, _ = historical_manifest.split("  ", 1)
+current = (program / "Cargo.toml").read_bytes()
+msrv = b'edition = "2021"\nrust-version = "1.84"\n'
+anchor_pin = b'anchor-lang = "=0.32.1"\n'
+require(current.count(msrv) == 1 and current.count(anchor_pin) == 1,
+        "expected exact SBF toolchain metadata")
+historical = current.replace(msrv, b'edition = "2021"\n', 1)
+historical = historical.replace(anchor_pin, b'anchor-lang = "0.32.1"\n', 1)
+require(hashlib.sha256(historical).hexdigest() == expected_digest,
+        "Cargo.toml differs beyond the two locked-build changes")
+check(program, [row for row in sources if row != historical_manifest])
+print("Cargo.toml matches historical evidence after reversing two known metadata edits")
 
 vk = json.loads((root / "dark-protocol/zk/withdraw.vkey.json").read_text())
 rust = (program / "src/vk.rs").read_text()
