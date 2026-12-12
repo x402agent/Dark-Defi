@@ -1,0 +1,117 @@
+{
+  "result": "PASS",
+  "scope": "Agave loopback, one seeded ledger; disposable SPL",
+  "agave": {
+    "feature-set": 2142755730,
+    "solana-core": "2.3.13"
+  },
+  "genesis": "Hn9mZjP89jHEv2Qb8gizqGiXg7UAv9HH7Webv9hj56oY",
+  "elf_sha256": "dd9ad448c8ef05ace0c81f6706e1a374de7acdd6816422c519f7268946efa68d",
+  "early": {
+    "signature": "2zapVNPZmvo6uqrTNZDXXEQ69S6d5bHnN8uaP1SKc7FvSLwDeeviqPeyV8GYAp94j6WtAv9U74rTLGUyfFdT2Ztv",
+    "slot": 35,
+    "bytes": 919,
+    "cu": 17157,
+    "error": {
+      "InstructionError": [
+        1,
+        {
+          "Custom": 3
+        }
+      ]
+    },
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 invoke [1]",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 consumed 17007 of 1359850 compute units",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 failed: custom program error: 0x3"
+    ]
+  },
+  "first": {
+    "signature": "2LFPUsWmRw7hzcyk9sUFAzwvyiqNYrv687999PwdUNBoy6j6MFa39dvRCrjGvDa8yE8pt9stkbUv4Khnx3nBhLFn",
+    "slot": 36,
+    "bytes": 919,
+    "cu": 229311,
+    "error": null,
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 invoke [1]",
+      "Program log: fixture Groth16 accepted",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program log: Instruction: Transfer",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1206003 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program log: fixture SPL input transferred",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+      "Program log: Instruction: Transfer",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1181406 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program log: fixture SPL output transferred",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 21690 of 1198070 compute units",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success",
+      "Program log: fixture output appended to v2 tree",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 consumed 229161 of 1369850 compute units",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 success"
+    ]
+  },
+  "second": {
+    "signature": "2UtNDEm7udbx32cR3HvYsccTt9vZnvJNRxDTktXZqPsmHtCzDTkSztSuta31vcy1uxNqHgL41nBwsJWhkPCh7dai",
+    "slot": 37,
+    "bytes": 919,
+    "cu": 229361,
+    "error": null,
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 invoke [1]",
+      "Program log: fixture Groth16 accepted",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program log: Instruction: Transfer",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1215954 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program log: fixture SPL input transferred",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+      "Program log: Instruction: Transfer",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1191356 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program log: fixture SPL output transferred",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 21691 of 1208021 compute units",
+      "Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success",
+      "Program log: fixture output appended to v2 tree",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 consumed 229211 of 1379850 compute units",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 success"
+    ]
+  },
+  "replay": {
+    "signature": "2TrqRgzYFcepFCPBYb2d5KqEU226juGbqzt6QRGt21BQVTRm6ynFRQf1ee9a1TamBSKKx9qDW8gsXfbwUjuYXFJS",
+    "slot": 38,
+    "bytes": 919,
+    "cu": 16946,
+    "error": {
+      "InstructionError": [
+        1,
+        {
+          "Custom": 8
+        }
+      ]
+    },
+    "logs": [
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 invoke [1]",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 consumed 16796 of 1389850 compute units",
+      "Program CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8 failed: custom program error: 0x8"
+    ]
+  },
+  "finalBalances": [
+    41,
+    0,
+    1001,
+    2000
+  ],
+  "finalRoot": "028d408b6d11246cf5d88d7827aafc19a90d046dc9b3c795dd5b338fc448d1f1"
+}

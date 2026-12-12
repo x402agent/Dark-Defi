@@ -1,0 +1,40 @@
+[package]
+name = "dark-composition-svm-fixture"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.84"
+description = "Isolated LiteSVM fixture; does not hold or transfer assets."
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "dark_composition_svm_fixture"
+
+[features]
+default = []
+asset-notes-v2 = []
+asset-notes-v3 = ["asset-notes-v2"]
+asset-notes-v4 = ["asset-notes-v3"]
+asset-notes-v5 = ["asset-notes-v4"]
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "=0.32.1"
+groth16-solana = "0.2.0"
+light-poseidon = "0.2.0"
+ark-bn254 = "0.4.0"
+ark-ff = "0.4.2"
+ark-ec = "0.4.0"
+ark-serialize = "0.4.2"
+solana-poseidon = "2.3.13"
+solana-sha256-hasher = "=2.3.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
+[workspace]
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1

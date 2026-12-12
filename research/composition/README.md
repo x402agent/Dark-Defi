@@ -75,3 +75,24 @@ duplicate nullifier, substituted account, output mismatch, and CPI rollback
 cases on a disposable validator; measure transaction bytes and compute on the
 exact build. Single-transaction composition is a target, not a measured
 result. Keep execution disabled if limits or independent review fail.
+
+### Exact-fill proof and rollback reference
+
+This test-only slice adds a separate swap circuit, reusing the V1 deposit
+leaf, Merkle path and nullifier formats but not the withdrawal verification
+key. Public signals in order: root, nullifier, two big-endian u128 limbs of
+the SHA-256 intent digest, exact input/output amounts, output commitment.
+The host reconstructs the intent from a fixed market configuration. Circom
+constrains membership and note openings; it does not compute venue quotes,
+validate CPI accounts, or check token balances. Those are runtime obligations.
+
+Install the pinned dependencies in `research/privacy` with
+`npm ci --workspaces=false --ignore-scripts`, then run
+`bash research/composition/check-local-swap.sh` from the repository root.
+This uses disposable Groth16 setup material and synthetic witnesses; never
+reuse those keys for custody. It verifies a real proof and checks an exact-fill
+reference state transition including rollback, retry, market substitution and
+nullifier replay. No Solana validator or CPI runs yet; the rollback assertion
+is about the reference model, not deployed bytecode. Adapters stay disabled.
+
+See [the isolated SBF canary](svm/) for separate runtime evidence of mock CPI rollback.

@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "scope": "LiteSVM program-initialized pool and funded deposit",
+  "bootstrap": {
+    "initialize_cu": 27148,
+    "deposit_cu": 57641
+  },
+  "elf_sha256": "e8209f16da2ed676c62cb44c9f0b69bd7447b25c890c43f2ca2b91bf4d979052",
+  "solders": "0.29.0",
+  "swaps": [
+    {
+      "amounts": "42 A \u2192 80 B",
+      "bytes": 919,
+      "cu": 222559
+    },
+    {
+      "amounts": "80 B \u2192 41 A",
+      "bytes": 919,
+      "cu": 222609
+    }
+  ],
+  "unknown_output_root_rejected": true,
+  "replay_rejected": true,
+  "state_checks": [
+    "both appended roots match JS reference",
+    "both spend markers persist",
+    "all four token balances match"
+  ],
+  "finalBalances": [
+    41,
+    0,
+    1001,
+    2000
+  ]
+}
