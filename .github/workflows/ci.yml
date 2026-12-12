@@ -52,71 +52,67 @@ jobs:
           name: sdk-dist
           path: packages/sdk/dist/
 
-  # ─── Anchor program build ────────────────────────────────────────────────────
-  anchor:
-    name: Anchor — build dark_protocol_program
-    runs-on: ubuntu-latest
+  privacy-evidence:
+    name: Privacy evidence — circuit and source replay
+    runs-on: ubuntu-22.04
     defaults:
       run:
-        working-directory: dark-protocol-program
-
+        working-directory: research/privacy
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install Solana CLI
-        run: |
-          sh -c "$(curl -sSfL https://release.solana.com/v1.18.20/install)"
-          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
-
-      - name: Install Anchor CLI
-        run: |
-          cargo install --git https://github.com/coral-xyz/anchor --tag v0.32.1 anchor-cli --locked
-        env:
-          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
-
-      - name: Cache Rust build
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            dark-protocol-program/target
-          key: ${{ runner.os }}-anchor-${{ hashFiles('dark-protocol-program/Cargo.lock') }}
-
-      - name: Build Anchor program
-        run: anchor build
-
-      - name: Verify IDL generated
-        run: test -f target/idl/dark_protocol_program.json
-
-      - name: Upload .so artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: dark-protocol-program
-          path: dark-protocol-program/target/deploy/dark_protocol_program.so
-
-  # ─── darkswap Next.js app ────────────────────────────────────────────────────
-  darkswap:
-    name: DarkSwap — Next.js build
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: darkswap
-
-    steps:
-      - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
-          cache-dependency-path: darkswap/package-lock.json
+          cache-dependency-path: research/privacy/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: bash withdraw.sh
+      - run: python3 check.py
 
-      - name: Install
-        run: npm ci --legacy-peer-deps
-
-      - name: Build
-        run: npm run build
+  anchor:
+    name: Anchor — ${{ matrix.program.name }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        program:
+          - { directory: dark-protocol-program, name: dark_protocol_program }
+          - { directory: dark-protocol, name: dark_protocol }
+    defaults:
+      run:
+        working-directory: ${{ matrix.program.directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Agave CLI
+        run: |
+          archive="$RUNNER_TEMP/agave.tar.bz2"
+          curl --fail --silent --show-error --location --retry 3 -o "$archive" \
+            https://github.com/anza-xyz/agave/releases/download/v2.3.13/solana-release-x86_64-unknown-linux-gnu.tar.bz2
+          tar -xjf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/solana-release/bin" >> "$GITHUB_PATH"
+      - name: Install Anchor CLI
+        run: |
+          rustup toolchain install 1.89.0 --profile minimal
+          cargo +1.89.0 install --git https://github.com/coral-xyz/anchor --tag v0.32.1 anchor-cli --locked
         env:
-          NEXT_PUBLIC_PROGRAM_ID: 'E8zL7h9qHjC7sMf2WCYhdqS5iLkYhPJ9yAhTfevo74jm'
-          SKIP_ENV_VALIDATION: 'true'
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      - name: Build program and generate IDL
+        env:
+          PROGRAM_NAME: ${{ matrix.program.name }}
+          RUSTUP_TOOLCHAIN: '1.89.0'
+        run: |
+          solana --version
+          anchor --version
+          anchor build --provider.cluster localnet
+          test -s "target/idl/$PROGRAM_NAME.json"
+          test -s "target/deploy/$PROGRAM_NAME.so"
+          sha256sum "target/deploy/$PROGRAM_NAME.so" "target/idl/$PROGRAM_NAME.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.program.name }}-build
+          if-no-files-found: error
+          path: |
+            ${{ matrix.program.directory }}/target/deploy/${{ matrix.program.name }}.so
+            ${{ matrix.program.directory }}/target/idl/${{ matrix.program.name }}.json
